@@ -1,16 +1,16 @@
 <html>
 <head>
-<link rel="stylesheet" href="style.css?version=2">
-<script src="main.js?version=2" defer></script>
+<link rel="stylesheet" href="style.css?version=3">
+<script src="main.js?version=3" defer></script>
 
 </head>
 
 <body>
     <input type="text" id="boggleString" placeholder="Enter boggle letters" maxlength="16" />
-    <button onclick="randomizeString(); searchString();">Randomize</button>
+    <button onclick=" searchString(randomizeString());">Randomize</button>
     <div id="ready" style="background-color: orange;"></div>
     <div id="boggleGrid" style="background-color: lightblue;"></div>
-    <div id="beginningwith" style="background-color: lightgreen;"></div>
+    <div id="results" style="background-color: lightgreen;"></div>
 </body>
 
 

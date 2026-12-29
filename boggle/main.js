@@ -1,6 +1,6 @@
 let dictionary = [];
-const gridsearch = new Worker('gridsearch.js?v=2');
-let boggleString = '';
+const gridsearch = new Worker('gridsearch.js?version=2');
+//let boggleString = '';
 
 // fetch the dictionary
 fetch('dictionary.txt')
@@ -8,10 +8,10 @@ fetch('dictionary.txt')
     .then(data => {
         dictionary = data.split('\n').filter(word => word.trim().length > 0);
         document.getElementById('ready').innerHTML = "Dictionary loaded. Word count: " + dictionary.length;
-
-
-        randomizeString()
-        searchString()
+        const boggleString = randomizeString();
+        console.log("Generated Boggle string:", boggleString);
+        displayBoggleGrid(boggleString);
+        searchString(boggleString)
 
     })
     .catch(error => {
@@ -51,27 +51,27 @@ function randomizeString() {
         0.0067 // Z (1/149)
     ];
 
-    boggleString = Array.from({
+    return Array.from({
         length: 16
     }, () => {
         const random = Math.random();
         let cumulativeFrequency = 0;
-
         for (let i = 0; i < boggleFrequencies.length; i++) {
             cumulativeFrequency += boggleFrequencies[i];
             if (random < cumulativeFrequency) return letters[i];
         }
-
         return letters[letters.length - 1];
     }).join('');
 
-    input.value = boggleString;
-    displayBoggleGrid(boggleString);
 }
 
 
 // search word: send string to worker
-function searchString() {
+function searchString(boggleString) {
+    document.getElementById('boggleString').value = boggleString;
+    displayBoggleGrid(boggleString);
+    document.getElementById('results').innerHTML = 'Searching...';
+
     gridsearch.postMessage({
         boggleString: boggleString,
         dictionary
@@ -92,7 +92,7 @@ gridsearch.onmessage = function (msg) {
     });
 
     const lengths = Array.from(boggleMatches.keys()).sort((a, b) => b - a);
-    const outputDiv = document.getElementById('beginningwith');
+    const outputDiv = document.getElementById('results');
     outputDiv.innerHTML = "<h2>Found words:</h2>";
     lengths.forEach(length => {
         let matches = '';
@@ -124,7 +124,11 @@ const input = document.getElementById('boggleString');
 input.addEventListener('input', (event) => {
     // Runs on every character typed, deleted, or pasted
     input.value = input.value.toUpperCase();
-    boggleString = input.value;
-    displayBoggleGrid(boggleString);
-    if (boggleString.length === 16) searchString();
+    const boggleString = input.value;
+
+    if (boggleString.length === 16) {
+        searchString(boggleString);
+    } else {
+        document.getElementById('results').innerHTML = 'Incomplete grid (' + boggleString.length + '/16)';
+    }
 });

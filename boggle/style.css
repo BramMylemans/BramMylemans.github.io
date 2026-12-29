@@ -47,7 +47,7 @@ button {
 
 #ready,
 #boggleGrid,
-#beginningwith {
+#results {
     margin-top: 12px;
     padding: 12px;
     border-radius: 12px;
@@ -64,7 +64,7 @@ button {
 
 .boggle-die {
     width: 18vw; /*clamp(54px, 18vw, 82px);*/
-    height: 18vw; clamp(54px, 18vw, 82px);
+    height: 18vw; /*clamp(54px, 18vw, 82px);*/
     border-radius: 14px;
     border: 1px solid #cdd8f2;
     background: linear-gradient(160deg, #ffffff 0%, #edf3ff 100%);
